@@ -72,7 +72,7 @@ You need Git and Python 3.10 or later. The only direct dependency is [Pydantic](
 Windows PowerShell:
 
 ```powershell
-git clone <REPOSITORY_URL> AgentWatch
+git clone https://github.com/prammmm/AgentWatch AgentWatch
 cd AgentWatch
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
@@ -84,7 +84,7 @@ If PowerShell refuses to run the activation script, run `Set-ExecutionPolicy -Sc
 Linux/macOS:
 
 ```bash
-git clone <REPOSITORY_URL> AgentWatch
+git clone https://github.com/prammmm/AgentWatch AgentWatch
 cd AgentWatch
 python3 -m venv .venv
 source .venv/bin/activate
