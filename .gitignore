@@ -1,0 +1,72 @@
+# Local research material and handoff files
+/reference_archive/
+/handoff/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python bytecode, caches and build output
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+/build/
+/dist/
+
+# Test coverage
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# IDE and editor configuration
+.vscode/
+.idea/
+*.code-workspace
+*.swp
+
+# Operating system metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment files and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# Generated logs and temporary experiment output
+*.log
+*.tmp
+/logs/
+/runs/
+/scratch/
+/tmp/
+
+# Private evaluation data, reviewer annotations and sealed predictions
+# Synthetic fixtures belong in tests/ and stay trackable.
+private/
+labels_in/
+labels.csv
+labels_*.csv
+!/tests/**/labels*.csv
+private_predictions/
+sealed_predictions/
+
+# Local model weights and generated model output
+*.gguf
+*.safetensors
+*.ckpt
+*.onnx
+*.pt
+*.pth
+/models/
+/model_outputs/

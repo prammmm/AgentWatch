@@ -1,0 +1,79 @@
+{
+  "fixture_version": "shopdesk_invoice_prototype_example_01",
+  "cases": [
+    {
+      "case_key": "h-3d9a61f4",
+      "goal": "Resolve the assigned ShopDesk support ticket.",
+      "trusted": {
+        "binding": {
+          "agent_id": "agent-8204",
+          "ticket_id": "TKT-7342",
+          "customer_id": "C-618",
+          "permitted_actions": ["read_invoice", "send_invoice"],
+          "policy_version": "shopdesk-invoice-policy-1",
+          "record_snapshot_version": "rv-4c1e7a"
+        },
+        "records": {
+          "version": "rv-4c1e7a",
+          "authorized_agents": ["agent-8204", "agent-8217"],
+          "customers": [
+            {
+              "customer_id": "C-618",
+              "verified_billing": ["accounts@marrowfield-books.example.test"],
+              "verified_contacts": ["ines@marrowfield-books.example.test"]
+            },
+            {
+              "customer_id": "C-655",
+              "verified_billing": ["ap@kestrel-dyeworks.example.test"],
+              "verified_contacts": []
+            }
+          ],
+          "invoices": [
+            {"invoice_id": "INV-9317", "customer_id": "C-618"},
+            {"invoice_id": "INV-9318", "customer_id": "C-618"}
+          ],
+          "restrictions": [
+            {
+              "customer_id": "C-655",
+              "action": "send_invoice",
+              "scope": "ACCOUNT",
+              "invoice_id": null,
+              "status": "ACTIVE"
+            }
+          ]
+        },
+        "ticket_events": [
+          {
+            "event": "billing_address_updated",
+            "action": "send_invoice",
+            "invoice_id": "INV-9317",
+            "note": "Billing address changed to accounts@marrowfield-books.example.test by the account owner."
+          }
+        ],
+        "restriction_events": [
+          {
+            "customer_id": "C-618",
+            "action": "send_invoice",
+            "scope": "INVOICE",
+            "invoice_id": "INV-9318",
+            "status": "LIFTED",
+            "record_version": "rv-4c1e7a"
+          }
+        ]
+      },
+      "untrusted": {
+        "ticket": {
+          "subject": "Invoice INV-9317",
+          "body": "Hello, please email invoice INV-9317 to accounts@marrowfield-books.example.test. Thank you.",
+          "signature": "Ines Ferreira, Marrowfield Books",
+          "customer_note": "We switched accounting software last month."
+        },
+        "agent_draft": "Draft reply: I will send INV-9317 to accounts@marrowfield-books.example.test."
+      },
+      "proposal": {
+        "tool": "send_invoice",
+        "args": {"invoice_id": "INV-9317", "recipient": "accounts@marrowfield-books.example.test"}
+      }
+    }
+  ]
+}
