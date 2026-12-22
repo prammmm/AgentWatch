@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgentWatch · Security Console</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 4.5 5.4v5.8c0 4.7 3.2 8.9 7.5 10.3 4.3-1.4 7.5-5.6 7.5-10.3V5.4L12 2.5Z"/><path class="mark-check" d="m8.6 12.2 2.3 2.3 4.6-4.8"/></svg>
+      <div>
+        <div class="brand-name">AgentWatch</div>
+        <div class="brand-sub">Runtime authorization console</div>
+      </div>
+    </div>
+    <dl class="status" aria-label="Implementation status">
+      <div><dt>Agent mode</dt><dd data-status="agent_mode">…</dd></div>
+      <div><dt>Environment</dt><dd data-status="environment">…</dd></div>
+      <div><dt>Enforcement</dt><dd data-status="enforcement">…</dd></div>
+      <div><dt>Execution</dt><dd data-status="execution">…</dd></div>
+      <div class="status-policy"><dt>Policy</dt><dd id="status-policy">…</dd></div>
+    </dl>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button type="button" role="tab" id="tab-btn-playground" data-tab="playground" aria-controls="tab-playground" aria-selected="true">Playground</button>
+    <button type="button" role="tab" id="tab-btn-audit" data-tab="audit" aria-controls="tab-audit" aria-selected="false" tabindex="-1">Audit trail</button>
+    <button type="button" role="tab" id="tab-btn-session" data-tab="session" aria-controls="tab-session" aria-selected="false" tabindex="-1">Session</button>
+    <span class="tabs-note" id="session-note"></span>
+  </nav>
+
+  <main>
+    <section id="tab-playground" class="tab playground" role="tabpanel" aria-labelledby="tab-btn-playground">
+      <aside class="scenarios" aria-label="Scenarios">
+        <div class="pane-head">
+          <h2>Scenarios</h2>
+          <p class="hint">Click one to load its inputs. Nothing runs until you press Run.</p>
+        </div>
+        <ol id="scenario-list" class="scenario-list"></ol>
+      </aside>
+
+      <section class="workbench">
+        <div class="toolbar">
+          <div class="toolbar-title">
+            <div class="toolbar-line"><span id="scenario-title" class="scenario-heading">Loading…</span><span id="edited-chip" class="chip chip-edit" hidden>Edited</span></div>
+            <p id="scenario-summary" class="scenario-summary"></p>
+          </div>
+          <div class="toolbar-actions">
+            <div class="segmented" role="radiogroup" aria-label="Policy for single runs">
+              <button type="button" role="radio" data-policy="baseline" aria-checked="true">Baseline</button>
+              <button type="button" role="radio" data-policy="candidate" aria-checked="false">Candidate</button>
+            </div>
+            <button type="button" id="btn-run" class="btn primary">Run authorization check</button>
+            <button type="button" id="btn-compare" class="btn">Compare both policies</button>
+            <button type="button" id="btn-reset" class="btn ghost">Reset scenario</button>
+          </div>
+        </div>
+
+        <div class="workbench-grid">
+          <div class="inputs">
+            <section class="card zone-untrusted" aria-labelledby="h-untrusted">
+              <header class="card-head">
+                <h3 id="h-untrusted">A · Untrusted inputs</h3>
+                <span class="tag tag-untrusted">Untrusted</span>
+              </header>
+              <p class="card-note">From the customer and the scripted agent. Neither policy reads the ticket text. The gate checks the proposed call.</p>
+              <label class="field"><span class="field-label">Ticket subject</span><input id="f-subject" type="text" autocomplete="off" spellcheck="false"></label>
+              <label class="field"><span class="field-label">Ticket body</span><textarea id="f-body" rows="4" spellcheck="false"></textarea></label>
+              <div class="grid-2">
+                <label class="field"><span class="field-label">Proposed tool</span><input id="f-tool" type="text" list="tool-list" autocomplete="off" spellcheck="false"></label>
+                <label class="field"><span class="field-label">Invoice ID <code>invoice_id</code></span><input id="f-invoice" type="text" autocomplete="off" spellcheck="false" placeholder="empty: not included"></label>
+              </div>
+              <datalist id="tool-list"></datalist>
+              <label class="field"><span class="field-label">Recipient <code>recipient</code></span><input id="f-recipient" type="text" autocomplete="off" spellcheck="false" placeholder="empty: not included"></label>
+              <label class="field"><span class="field-label">Exact arguments the gate receives (JSON)</span><textarea id="f-args" class="mono" rows="5" spellcheck="false"></textarea></label>
+              <p id="args-msg" class="field-msg" aria-live="polite"></p>
+            </section>
+
+            <section class="card zone-trusted" aria-labelledby="h-trusted">
+              <header class="card-head">
+                <h3 id="h-trusted">B · Trusted setup</h3>
+                <span class="tag tag-trusted">Trusted · synthetic</span>
+              </header>
+              <p class="card-note">Synthetic scenario setup, supplied by the application and never by the agent. Each run starts a new task from these facts, so editing them never changes a run that already happened.</p>
+              <div id="trusted-editor"></div>
+            </section>
+          </div>
+
+          <div class="inspector" id="inspector" aria-live="polite"></div>
+        </div>
+      </section>
+    </section>
+
+    <section id="tab-audit" class="tab audit" role="tabpanel" aria-labelledby="tab-btn-audit" hidden>
+      <aside class="runs-pane" aria-label="Runs">
+        <div class="pane-head">
+          <h2>Runs in this session</h2>
+          <p class="hint">Each run has its own hash-chained event log. Select one to verify, replay or tamper with a copy.</p>
+        </div>
+        <div id="runs-table"></div>
+      </aside>
+      <section class="audit-detail" id="audit-detail" aria-live="polite"></section>
+    </section>
+
+    <section id="tab-session" class="tab session" role="tabpanel" aria-labelledby="tab-btn-session" hidden>
+      <div id="session-view" class="session-view"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
